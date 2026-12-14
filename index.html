@@ -189,7 +189,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .capacity div { background: var(--steel); padding: 18px 20px 16px; }
 .capacity strong { display: block; font-family: var(--text); font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
 .capacity span { font-size: 14px; color: var(--stone); }
-.capacity .area { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.capacity .area { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; }
 .capacity .area strong { font-size: 20px; white-space: nowrap; }
 .capacity .area span { white-space: nowrap; }
 .specs { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; font-size: 16px; }
@@ -223,7 +223,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Dlaczego ---------- */
 .why { padding: var(--section) 0; }
 .why-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: center; }
-.why-media { position: relative; }
+.why-media { position: relative; margin: 0; }
 .why-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
 .why-media figcaption { margin-top: 12px; font-size: 14px; color: var(--stone); }
 .why-list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 28px; }
@@ -471,7 +471,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 <!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media">
-    <img src="assets/frames/event-zone-front.jpg" alt="Sala konferencyjna na drugim piętrze Nines: rzędy skórzanych krzeseł przed ekranem projekcyjnym">
+    <img src="assets/photos/nines-restauracja-1-1536x1024.avif" srcset="assets/photos/nines-restauracja-1-768x512.avif 768w, assets/photos/nines-restauracja-1-1024x683.avif 1024w, assets/photos/nines-restauracja-1-1536x1024.avif 1536w, assets/photos/nines-restauracja-1-2048x1366.avif 2048w, assets/photos/nines-restauracja-1.avif 2500w" sizes="(max-width: 960px) 90vh, (max-aspect-ratio: 3/2) 150vh, 100vw" alt="Długi stół nakryty do kolacji w sali Nines, ceglane ściany i wysokie okna" fetchpriority="high">
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
@@ -563,8 +563,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
       <!-- Poziom 2 -->
       <article class="level" id="poziom-2" data-floor="2" aria-labelledby="l2-title">
         <div class="level-media">
-          <img src="assets/frames/event-zone-front.jpg" alt="Strefa eventowa: ekran projekcyjny i krzesła ustawione w układzie teatralnym" loading="lazy">
-          <img src="assets/frames/event-zone-side.jpg" alt="Strefa eventowa widziana z boku, w tle bar" loading="lazy">
+          <img src="assets/frames/event-zone-side.jpg" alt="Strefa eventowa w układzie konferencyjnym: rzędy krzeseł, ekran projekcyjny, w tle bar" loading="lazy" style="object-position:60% 50%">
+          <img src="assets/photos/nines-restauracja-2-1536x1024.avif" srcset="assets/photos/nines-restauracja-2-768x512.avif 768w, assets/photos/nines-restauracja-2-1024x683.avif 1024w, assets/photos/nines-restauracja-2-1536x1024.avif 1536w, assets/photos/nines-restauracja-2-2048x1366.avif 2048w" sizes="(max-width: 860px) 1px, 780px" alt="Strefa eventowa z długimi stołami nakrytymi do kolacji" loading="lazy" style="object-position:40% 50%">
         </div>
         <div class="level-head">
           <span class="level-num" aria-hidden="true">2</span>
@@ -585,7 +585,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
             <li>Mikrofony bezprzewodowe</li>
             <li>Własny bar</li>
             <li>Profesjonalna kuchnia</li>
-            <li>Szerokopasmowe Wi-Fi</li>
+            <li>Szerokopasmowe <span style="white-space:nowrap">Wi-Fi</span></li>
           </ul>
         </div>
         <div class="level-cta">
@@ -597,8 +597,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
       <!-- Poziom 1 -->
       <article class="level" id="poziom-1" data-floor="1" aria-labelledby="l1-title">
         <div class="level-media">
-          <img src="assets/frames/restaurant-brick.jpg" alt="Restauracja na pierwszym piętrze: ceglana ściana i łukowe okna" loading="lazy" style="object-position:50% 60%">
-          <img src="assets/frames/restaurant-beams.jpg" alt="Drewniany strop i stoły w restauracji na pierwszym piętrze" loading="lazy">
+          <img src="assets/photos/poziom-1-stol-1600.jpg" srcset="assets/photos/poziom-1-stol-900.jpg 900w, assets/photos/poziom-1-stol-1600.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Restauracja na pierwszym piętrze: nakryty stół z lampką, ceglana ściana i łukowe okna" loading="lazy">
+          <img src="assets/photos/poziom-1-okna-1600.jpg" srcset="assets/photos/poziom-1-okna-900.jpg 900w, assets/photos/poziom-1-okna-1600.jpg 1600w" sizes="(max-width: 860px) 1px, 620px" alt="Stoły przy oknach w restauracji na pierwszym piętrze" loading="lazy" style="object-position:18% 50%">
         </div>
         <div class="level-head">
           <span class="level-num" aria-hidden="true">1</span>
@@ -619,7 +619,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
             <li>Mikrofony bezprzewodowe</li>
             <li>Własny bar</li>
             <li>Profesjonalna kuchnia</li>
-            <li>Szerokopasmowe Wi-Fi</li>
+            <li>Szerokopasmowe <span style="white-space:nowrap">Wi-Fi</span></li>
           </ul>
         </div>
         <div class="level-cta">
@@ -630,8 +630,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
       <!-- Poziom 0 -->
       <article class="level" id="poziom-0" data-floor="0" aria-labelledby="l0-title">
-        <div class="level-media single">
-          <div class="placeholder">Tu&nbsp;zdjęcie poziomu 0.<br>Obecna strona nie ma&nbsp;materiału z&nbsp;parteru – do&nbsp;dostarczenia przez klienta.</div>
+        <div class="level-media">
+          <img src="assets/photos/poziom-0-bar-1600.jpg" srcset="assets/photos/poziom-0-bar-900.jpg 900w, assets/photos/poziom-0-bar-1600.jpg 1600w" sizes="(max-width: 860px) 100vw, 560px" alt="Restauracja na parterze: rząd nakrytych stołów i długi bar" loading="lazy">
+          <img src="assets/photos/poziom-0-loft-1600.jpg" srcset="assets/photos/poziom-0-loft-900.jpg 900w, assets/photos/poziom-0-loft-1600.jpg 1600w" sizes="(max-width: 860px) 1px, 620px" alt="Stoły przy wysokich oknach i ceglanej ścianie na parterze" loading="lazy" style="object-position:78% 50%">
         </div>
         <div class="level-head">
           <span class="level-num" aria-hidden="true">0</span>
@@ -652,7 +653,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
             <li>Nagłośnienie wysokiej klasy</li>
             <li>Mikrofony bezprzewodowe</li>
             <li>Własny bar</li>
-            <li>Szerokopasmowe Wi-Fi</li>
+            <li>Szerokopasmowe <span style="white-space:nowrap">Wi-Fi</span></li>
           </ul>
         </div>
         <div class="level-cta">
@@ -738,11 +739,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     </div>
 
     <div class="dish-mosaic">
-      <figure class="dish-lg"><img src="https://nines.com.pl/wp-content/uploads/tatar-z-lososia.avif" alt="Tatar z łososia z salsą owocową" loading="lazy"><figcaption>Tatar z&nbsp;łososia z&nbsp;salsą owocową</figcaption></figure>
-      <figure><img src="https://nines.com.pl/wp-content/uploads/carpatio-z-rosbeefu.avif" alt="Carpaccio z pieczonego rostbefu" loading="lazy"><figcaption>Carpaccio z&nbsp;pieczonego rostbefu</figcaption></figure>
-      <figure><img src="https://nines.com.pl/wp-content/uploads/osmiornica.avif" alt="Ośmiornica z gratin dyniowym" loading="lazy"><figcaption>Ośmiornica, gratin dyniowe</figcaption></figure>
-      <figure><img src="https://nines.com.pl/wp-content/uploads/krewetki-z-chorizo.avif" alt="Krewetki z chorizo" loading="lazy"><figcaption>Krewetki z&nbsp;chorizo</figcaption></figure>
-      <figure><img src="https://nines.com.pl/wp-content/uploads/sernik-pistacjowy.avif" alt="Sernik pistacjowy z marakują" loading="lazy"><figcaption>Sernik pistacjowy z&nbsp;marakują</figcaption></figure>
+      <figure class="dish-lg"><img src="assets/photos/tatar-z-lososia.avif" alt="Tatar z łososia z salsą owocową" loading="lazy"><figcaption>Tatar z&nbsp;łososia z&nbsp;salsą owocową</figcaption></figure>
+      <figure><img src="assets/photos/carpatio-z-rosbeefu.avif" alt="Carpaccio z pieczonego rostbefu" loading="lazy"><figcaption>Carpaccio z&nbsp;pieczonego rostbefu</figcaption></figure>
+      <figure><img src="assets/photos/osmiornica.avif" alt="Ośmiornica z gratin dyniowym" loading="lazy"><figcaption>Ośmiornica, gratin dyniowe</figcaption></figure>
+      <figure><img src="assets/photos/krewetki-z-chorizo.avif" alt="Krewetki z chorizo" loading="lazy"><figcaption>Krewetki z&nbsp;chorizo</figcaption></figure>
+      <figure><img src="assets/photos/sernik-pistacjowy.avif" alt="Sernik pistacjowy z marakują" loading="lazy"><figcaption>Sernik pistacjowy z&nbsp;marakują</figcaption></figure>
     </div>
 
     <div class="menus-head">
@@ -752,7 +753,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     </div>
     <div class="menus">
       <article class="menu-card">
-        <img src="https://nines.com.pl/wp-content/uploads/losos-z-grilla.avif" alt="Łosoś z grilla z gratin dyniowym" loading="lazy">
+        <img src="assets/photos/losos-z-grilla.avif" alt="Łosoś z grilla z gratin dyniowym" loading="lazy">
         <div class="menu-body">
           <h4>Kolacja serwowana</h4>
           <p class="menu-for">Kolacje firmowe i&nbsp;wigilie, <span class="ph" title="Do potwierdzenia">od&nbsp;20&nbsp;osób</span></p>
@@ -766,7 +767,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
         </div>
       </article>
       <article class="menu-card">
-        <img src="https://nines.com.pl/wp-content/uploads/deska-serow.avif" alt="Deska serów z winogronami i miodem truflowym" loading="lazy">
+        <img src="assets/photos/deska-serow.avif" alt="Deska serów z winogronami i miodem truflowym" loading="lazy">
         <div class="menu-body">
           <h4>Bankiet na&nbsp;stojąco</h4>
           <p class="menu-for">Premiery, networking, jubileusze, <span class="ph" title="Do potwierdzenia">od&nbsp;40&nbsp;osób</span></p>
@@ -780,7 +781,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
         </div>
       </article>
       <article class="menu-card">
-        <img src="https://nines.com.pl/wp-content/uploads/spaghetti-chitarra-z-rostbefem.avif" alt="Spaghetti chitarra z rostbefem" loading="lazy">
+        <img src="assets/photos/spaghetti-chitarra-z-rostbefem.avif" alt="Spaghetti chitarra z rostbefem" loading="lazy">
         <div class="menu-body">
           <h4>Dzień konferencyjny</h4>
           <p class="menu-for">Konferencje i&nbsp;szkolenia, <span class="ph" title="Do potwierdzenia">od&nbsp;20&nbsp;osób</span></p>
@@ -814,8 +815,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 <section class="why" aria-labelledby="why-title">
   <div class="wrap why-grid">
     <figure class="why-media">
-      <img src="assets/frames/restaurant-brick.jpg" alt="Restauracja Nines: ceglana ściana i łukowe okna" loading="lazy" style="object-position:30% 70%">
-      <figcaption>Poziom 1, restauracja w&nbsp;dawnej warzelni</figcaption>
+      <img src="assets/photos/nines-restauracja-2-1024x683.avif" srcset="assets/photos/nines-restauracja-2-768x512.avif 768w, assets/photos/nines-restauracja-2-1024x683.avif 1024w, assets/photos/nines-restauracja-2-1536x1024.avif 1536w, assets/photos/nines-restauracja-2-2048x1366.avif 2048w" sizes="(max-width: 960px) 100vw, 600px" alt="Sala w Nines z długimi stołami nakrytymi do kolacji, ceglane ściany i wysokie okna" loading="lazy" style="object-position:25% 50%">
+      <figcaption>Poziom 2, sala nakryta do&nbsp;kolacji dla&nbsp;dużej grupy</figcaption>
     </figure>
     <div>
       <h2 class="h2" id="why-title">Dlaczego firmy wybierają Nines</h2>
@@ -836,10 +837,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
     <p class="muted" style="margin:0;font-size:15px">Przewiń w&nbsp;bok</p>
   </div>
   <div class="gallery-track" tabindex="0" aria-label="Galeria zdjęć wnętrz">
-    <figure><img src="assets/frames/event-zone-side.jpg" alt="Strefa eventowa z barem w tle" loading="lazy"><figcaption>Poziom 2, strefa eventowa</figcaption></figure>
-    <figure><img src="assets/frames/restaurant-brick.jpg" alt="Łukowe okna i ceglana ściana restauracji" loading="lazy" style="object-position:50% 70%"><figcaption>Poziom 1, restauracja</figcaption></figure>
-    <figure><img src="assets/frames/event-zone-front.jpg" alt="Ekran projekcyjny w strefie eventowej" loading="lazy"><figcaption>Poziom 2, ekran 160″</figcaption></figure>
-    <figure><img src="assets/frames/restaurant-beams.jpg" alt="Drewniany strop w restauracji" loading="lazy" style="object-position:50% 40%"><figcaption>Poziom 1, restauracja</figcaption></figure>
+    <figure><img src="assets/photos/nines-restauracja-1-1536x1024.avif" srcset="assets/photos/nines-restauracja-1-768x512.avif 768w, assets/photos/nines-restauracja-1-1024x683.avif 1024w, assets/photos/nines-restauracja-1-1536x1024.avif 1536w, assets/photos/nines-restauracja-1-2048x1366.avif 2048w" sizes="(max-width: 1000px) 72vw, 720px" alt="Długi stół nakryty do kolacji, ceglane ściany i wysokie okna" loading="lazy"><figcaption>Poziom 2, jeden długi stół</figcaption></figure>
+    <figure><img src="assets/photos/poziom-0-bar-1600.jpg" srcset="assets/photos/poziom-0-bar-900.jpg 900w, assets/photos/poziom-0-bar-1600.jpg 1600w" sizes="(max-width: 1000px) 72vw, 720px" alt="Rząd nakrytych stołów i długi bar" loading="lazy"><figcaption>Poziom 0, restauracja z&nbsp;barem</figcaption></figure>
+    <figure><img src="assets/photos/poziom-1-stol-1600.jpg" srcset="assets/photos/poziom-1-stol-900.jpg 900w, assets/photos/poziom-1-stol-1600.jpg 1600w" sizes="(max-width: 1000px) 72vw, 720px" alt="Nakryty stół z lampką na tle ceglanej ściany" loading="lazy"><figcaption>Poziom 1, restauracja</figcaption></figure>
+    <figure><img src="assets/frames/event-zone-side.jpg" alt="Rzędy krzeseł przed ekranem projekcyjnym" loading="lazy"><figcaption>Poziom 2, układ konferencyjny z&nbsp;ekranem 160″</figcaption></figure>
+    <figure><img src="assets/photos/poziom-0-loft-1600.jpg" srcset="assets/photos/poziom-0-loft-900.jpg 900w, assets/photos/poziom-0-loft-1600.jpg 1600w" sizes="(max-width: 1000px) 72vw, 720px" alt="Stoły przy wysokich oknach i ceglanej ścianie" loading="lazy"><figcaption>Poziom 0, stoły przy&nbsp;oknach</figcaption></figure>
+    <figure><img src="assets/photos/poziom-1-okna-1600.jpg" srcset="assets/photos/poziom-1-okna-900.jpg 900w, assets/photos/poziom-1-okna-1600.jpg 1600w" sizes="(max-width: 1000px) 72vw, 720px" alt="Stoły przy oknach, posadzka w czarno-białe pasy" loading="lazy"><figcaption>Poziom 1, stoły przy&nbsp;oknach</figcaption></figure>
   </div>
 </section>
 
