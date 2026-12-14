@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventy firmowe w Nines – Browary Warszawskie</title>
+<meta name="description" content="Trzy poziomy w dawnej warzelni Browarów Warszawskich: sala konferencyjna z projektorem i dwie sale restauracyjne. Do 160 gości na jednym poziomie.">
+<link rel="icon" type="image/png" sizes="100x100" href="assets/favicon/favicon-nines-100x100.png">
+<link rel="icon" type="image/png" sizes="300x300" href="assets/favicon/favicon-nines-300x300.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon-nines-300x300.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Zamienniki do czasu wgrania fontów marki do assets/fonts/ -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Fonty marki: NINES i Engram, Mateusz Machalski (machalski.wtf) – licencja do potwierdzenia dla nowej domeny ---------- */
+@font-face { font-family: "NINES"; src: url("assets/fonts/NINES-DemiBold.woff") format("woff"); font-weight: 100 900; font-display: swap; } /* jeden plik DemiBold – zakres wag blokuje sztuczne pogrubienie */
+@font-face { font-family: "Engram"; src: url("assets/fonts/engram-regular.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Engram"; src: url("assets/fonts/engram-semibold.woff") format("woff"); font-weight: 600; font-display: swap; }
+
+:root {
+  --steel: #262626;        /* tło ciemnych sekcji */
+  --steel-2: #302e2c;      /* panele na ciemnym */
+  --sand: #F2EAE3;         /* tło jasnych sekcji, tekst na ciemnym */
+  --sand-2: #E8DDD3;       /* panele na jasnym */
+  --red: #922B2D;          /* wyłącznie CTA */
+  --red-hover: #7d2325;
+  --copper: #C28E7C;       /* akcent na ciemnym */
+  --copper-deep: #8C5A48;  /* akcent tekstowy na jasnym */
+  --stone: #9a948e;
+
+  --display: "NINES", "Archivo", system-ui, sans-serif;
+  --text: "Engram", "Schibsted Grotesk", system-ui, sans-serif;
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section: clamp(80px, 11vw, 152px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+legend { padding: 0; width: 100%; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--steel); color: var(--sand);
+  font-family: var(--text); font-size: 18px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Typografia */
+.h-display, .h1, .h2, .h3 { font-family: var(--display); font-stretch: 125%; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.h1 { font-size: clamp(38px, 5vw, 70px); line-height: 1; text-transform: uppercase; }
+.h2 { font-size: clamp(30px, 3.8vw, 52px); line-height: 1.04; text-transform: uppercase; }
+.h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.15; }
+.lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; max-width: 34em; margin: 0; }
+.muted { color: var(--stone); }
+.sand-section .muted { color: #6f675f; }
+
+/* Placeholdery mockupu */
+.ph { border-bottom: 1.5px dashed var(--copper); cursor: help; }
+.sand-section .ph { border-bottom-color: var(--copper-deep); }
+.ph-badge { position: fixed; left: 16px; bottom: 16px; z-index: 60; background: var(--sand); color: var(--steel);
+  font-size: 13px; line-height: 1.3; padding: 8px 12px; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: 260px; }
+.ph-badge span { border-bottom: 1.5px dashed var(--copper-deep); }
+.ph-badge button { all: unset; cursor: pointer; margin-left: 6px; font-weight: 600; }
+
+/* Przyciski */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px;
+  border-radius: 4px; border: 0; cursor: pointer; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .01em; transition: background .2s; }
+.btn-primary { background: var(--red); color: var(--sand); }
+.btn-primary:hover { background: var(--red-hover); }
+.btn-ghost { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.btn-ghost:hover { background: rgba(242,234,227,.08); }
+.sand-section .btn-ghost:hover { background: rgba(38,38,38,.06); }
+
+/* ---------- Header ---------- */
+.header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, box-shadow .3s; }
+.header.is-solid { background: rgba(38,38,38,.96); box-shadow: 0 1px 0 rgba(242,234,227,.08); backdrop-filter: blur(8px); }
+.header .wrap { display: flex; align-items: center; gap: 32px; height: 76px; }
+.logo { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 28px; letter-spacing: -.02em; text-decoration: none; line-height: 1; white-space: nowrap; flex: none; }
+.logo b { color: var(--red); background: var(--sand); border-radius: 50%; display: inline-grid; place-items: center; width: .82em; height: .82em; font-size: .78em; vertical-align: .06em; margin: 0 .02em; color: var(--red); }
+.nav { display: flex; gap: 28px; margin-left: auto; font-size: 16px; }
+.nav a { text-decoration: none; opacity: .85; }
+.nav a:hover { opacity: 1; }
+.header-tel { font-size: 16px; text-decoration: none; white-space: nowrap; }
+.header .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+.hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 45%; transform: scale(1.06); animation: settle 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero-media::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(38,38,38,.92) 0%, rgba(38,38,38,.6) 45%, rgba(38,38,38,.15) 100%),
+              linear-gradient(0deg, rgba(38,38,38,.95) 0%, rgba(38,38,38,0) 45%); }
+@keyframes settle { to { transform: scale(1); } }
+.hero-inner { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: end; padding-top: 140px; padding-bottom: 72px; }
+.hero-copy > * + * { margin-top: 28px; }
+.hero-copy { container-type: inline-size; min-width: 0; }
+/* H1 zawsze łamie się przed „w”: 2 linie w szerokiej kolumnie, 3 w wąskiej */
+.hero-copy .h1 { font-size: min(70px, 10.6cqi); }
+@container (min-width: 600px) { .hero-copy .h1 { font-size: min(70px, 8.1cqi); } }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+.quick { background: rgba(38,38,38,.82); backdrop-filter: blur(12px); border: 1px solid rgba(242,234,227,.14); border-radius: 8px; padding: 28px; }
+.quick h2 { font-family: var(--text); font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+.quick p { margin: 0 0 20px; font-size: 15px; color: var(--stone); }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quick-grid button { all: unset; box-sizing: border-box; cursor: pointer; padding: 14px 14px; border-radius: 4px; font-size: 15px; line-height: 1.3;
+  background: rgba(242,234,227,.06); box-shadow: inset 0 0 0 1px rgba(242,234,227,.16); transition: background .15s, box-shadow .15s; }
+.quick-grid button:hover { background: rgba(194,142,124,.16); box-shadow: inset 0 0 0 1px var(--copper); }
+.quick-grid button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.quick-note { margin-top: 16px !important; margin-bottom: 0 !important; font-size: 14px !important; }
+
+.hero-copy, .quick { opacity: 0; transform: translateY(16px); animation: rise .9s .25s cubic-bezier(.2,.7,.2,1) forwards; }
+.quick { animation-delay: .45s; }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+/* ---------- Zaufali nam ---------- */
+.trust { border-bottom: 1px solid rgba(38,38,38,.12); }
+.trust-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 48px; padding-top: 36px; padding-bottom: 36px; }
+.trust h2 { margin: 0; font-family: var(--text); font-weight: 600; font-size: 18px; line-height: 1.3; white-space: nowrap; }
+.marquee { overflow: hidden; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); mask-image: linear-gradient(90deg, transparent, #000 72px, #000 calc(100% - 72px), transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee-track, .trust.is-paused .marquee-track { animation-play-state: paused; }
+.logos { list-style: none; display: flex; flex: none; align-items: center; margin: 0; padding: 0; }
+.logos li { display: flex; align-items: center; gap: 12px; height: 40px; margin-right: 64px; color: var(--steel); opacity: .62; font-size: 20px; line-height: 1; white-space: nowrap; }
+.logos svg, .logos img { display: block; height: 28px; width: auto; flex: none; }
+.logos .wide { text-transform: uppercase; letter-spacing: .14em; font-size: 15px; font-weight: 600; }
+.logos .bold { font-weight: 600; letter-spacing: -.02em; font-size: 22px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.trust-toggle { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; margin-right: -14px; display: grid; place-items: center; color: #6f675f; border-radius: 3px; }
+.trust-toggle:hover { color: var(--steel); }
+.trust-toggle:focus-visible { outline: 2px solid var(--copper-deep); outline-offset: 0; }
+.trust-toggle svg { width: 14px; height: 14px; }
+.trust-toggle .i-play, .trust.is-paused .trust-toggle .i-pause { display: none; }
+.trust.is-paused .trust-toggle .i-play { display: block; }
+
+/* ---------- Intro ---------- */
+.sand-section { background: var(--sand); color: var(--steel); }
+.intro { padding: var(--section) 0 calc(var(--section) * .8); }
+.intro-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.intro .h2 { max-width: 12em; }
+.intro-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 0; }
+.intro-facts div { border-top: 1px solid rgba(38,38,38,.2); padding-top: 14px; }
+.intro-facts dt { font-family: var(--text); font-weight: 600; font-size: 38px; line-height: 1; letter-spacing: -0.02em; } /* NINES: cyfra 9 to dziewiątka z logo – liczby w Engram */
+.intro-facts dd { margin: 6px 0 0; font-size: 15px; color: #6f675f; }
+
+/* ---------- Poziomy ---------- */
+.levels { padding: var(--section) 0; }
+.levels-grid { display: grid; grid-template-columns: 340px 1fr; gap: 72px; }
+.levels-grid > *, .inquiry-grid > *, .faq-grid > *, .why-grid > * { min-width: 0; }
+.levels-aside { position: sticky; top: 120px; align-self: start; }
+.levels-aside .h2 { font-size: clamp(30px, 3vw, 44px); }
+.levels-aside .lead { margin-top: 20px; font-size: 17px; color: var(--stone); }
+
+.building { margin-top: 44px; display: grid; gap: 6px; }
+.floor { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 0; text-decoration: none;
+  border-radius: 3px; background: var(--steel-2); min-height: 76px; position: relative; overflow: hidden; transition: background .3s; }
+.floor-num { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 34px; text-align: center; color: var(--stone); transition: color .3s; }
+.floor-name { font-size: 15px; line-height: 1.3; padding-right: 16px; }
+.floor-name small { display: block; color: var(--stone); font-size: 13px; }
+.floor.is-active { background: var(--sand); color: var(--steel); }
+.floor.is-active .floor-num { color: var(--red); }
+.floor.is-active .floor-name small { color: #6f675f; }
+.building-base { height: 10px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--steel-2) 0 22px, transparent 22px 26px); margin-top: 2px; }
+.building-addr { margin-top: 18px; font-size: 14px; color: var(--stone); }
+
+.level { padding-bottom: 120px; scroll-margin-top: 100px; }
+.level-pills { display: none; }
+.level:last-of-type { padding-bottom: 0; }
+.level-media { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; }
+.level-media img, .level-media .placeholder { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 3px; }
+.level-media > :first-child { aspect-ratio: 16 / 10; }
+.level-media.single { grid-template-columns: 1fr; }
+.placeholder { display: grid; place-items: center; text-align: center; padding: 24px; font-size: 15px; color: var(--stone);
+  background: repeating-linear-gradient(135deg, var(--steel-2) 0 14px, #2b2928 14px 28px); border: 1.5px dashed rgba(194,142,124,.5); }
+.level-head { display: flex; align-items: baseline; gap: 20px; margin-top: 36px; }
+.level-num { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 88px; line-height: .8; color: var(--copper); }
+.level-head .h3 { font-size: clamp(26px, 2.4vw, 34px); text-transform: uppercase; }
+.level-head p { margin: 6px 0 0; color: var(--stone); font-size: 16px; }
+.level-body { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; margin-top: 32px; }
+.capacity { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(242,234,227,.14); border-radius: 3px; overflow: hidden; align-self: start; }
+.capacity div { background: var(--steel); padding: 18px 20px 16px; }
+.capacity strong { display: block; font-family: var(--text); font-weight: 600; font-size: 46px; line-height: 1; letter-spacing: -0.02em; }
+.capacity span { font-size: 14px; color: var(--stone); }
+.capacity .area { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+.capacity .area strong { font-size: 20px; white-space: nowrap; }
+.capacity .area span { white-space: nowrap; }
+.specs { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; font-size: 16px; }
+.specs li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid rgba(242,234,227,.1); }
+.level-cta { margin-top: 28px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.level-cta .btn { min-height: 48px; font-size: 16px; }
+.level-cta p { margin: 0; font-size: 15px; color: var(--stone); }
+
+/* Porównanie */
+.compare { margin-top: 112px; }
+.compare h3 { font-family: var(--text); font-size: 20px; font-weight: 600; margin: 0 0 18px; }
+.compare-scroll { overflow-x: auto; }
+.compare table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px; }
+.compare th, .compare td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(242,234,227,.12); vertical-align: top; }
+.compare thead th { font-weight: 600; color: var(--copper); border-bottom-color: rgba(242,234,227,.3); }
+.compare tbody th { font-weight: 400; color: var(--stone); width: 26%; }
+
+/* ---------- Okazje ---------- */
+.occasions { padding: var(--section) 0; }
+.occasions-head { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+.occasion-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(38,38,38,.2); }
+.occasion { display: grid; grid-template-columns: 5fr 6fr 3fr auto; gap: 32px; align-items: center; padding: 28px 0; border-bottom: 1px solid rgba(38,38,38,.2); }
+.occasion h3 { font-family: var(--text); font-weight: 600; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; margin: 0; }
+.occasion p { margin: 0; font-size: 16px; }
+.occasion .fit { font-size: 15px; color: #6f675f; }
+.occasion .fit strong { display: block; color: var(--copper-deep); font-weight: 600; }
+.occasion button { all: unset; cursor: pointer; font-weight: 600; font-size: 15px; padding: 10px 0; border-bottom: 1.5px solid currentColor; white-space: nowrap; }
+.occasion button:hover { color: var(--red); }
+.occasion button:focus-visible { outline: 2px solid var(--copper-deep); outline-offset: 4px; }
+
+/* ---------- Dlaczego ---------- */
+.why { padding: var(--section) 0; }
+.why-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 80px; align-items: center; }
+.why-media { position: relative; }
+.why-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+.why-media figcaption { margin-top: 12px; font-size: 14px; color: var(--stone); }
+.why-list { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 28px; }
+.why-list li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; }
+.why-list li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--copper); margin-top: 11px; }
+.why-list h3 { font-family: var(--text); font-weight: 600; font-size: 20px; margin: 0 0 4px; line-height: 1.35; }
+.why-list p { margin: 0; color: var(--stone); font-size: 16px; }
+
+
+/* ---------- Kuchnia i bar ---------- */
+.kitchen { padding: var(--section) 0; }
+.kitchen-head { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.kitchen-facts { list-style: none; margin: 0; padding: 0; }
+.kitchen-facts li { padding: 14px 0; border-top: 1px solid rgba(242,234,227,.14); font-size: 16px; color: var(--stone); }
+.kitchen-facts strong { color: var(--sand); font-weight: 600; }
+
+.dish-mosaic { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-top: 64px; }
+.dish-mosaic figure { margin: 0; position: relative; overflow: hidden; border-radius: 3px; }
+.dish-mosaic img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dish-mosaic .dish-lg { grid-row: span 2; }
+.dish-mosaic .dish-lg img { aspect-ratio: auto; }
+.dish-mosaic figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 16px 12px; font-size: 14px;
+  background: linear-gradient(0deg, rgba(20,16,14,.85), rgba(20,16,14,0)); }
+
+.menus-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; margin: 104px 0 28px; }
+.menus-head p { margin: 0; font-size: 16px; }
+.swipe-hint { display: none; }
+.menus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.menu-card { background: var(--steel-2); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+.menu-card > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.menu-body { padding: 28px; display: flex; flex-direction: column; flex: 1; }
+.menu-body h4 { font-family: var(--text); font-weight: 600; font-size: 24px; line-height: 1.2; margin: 0; }
+.menu-for { margin: 6px 0 0; font-size: 15px; color: var(--copper); }
+.courses { margin: 24px 0 0; flex: 1; }
+.courses div { padding: 12px 0; border-top: 1px solid rgba(242,234,227,.1); }
+.courses dt { font-size: 13px; color: var(--stone); }
+.courses dd { margin: 2px 0 0; font-size: 16px; line-height: 1.45; }
+.courses .alt { display: block; color: var(--stone); font-size: 15px; margin-top: 4px; }
+.menu-price { margin: 16px 0 20px; padding-top: 16px; border-top: 1px solid rgba(242,234,227,.1); font-size: 17px; }
+.menu-body .btn { width: 100%; min-height: 48px; font-size: 16px; }
+
+
+
+/* ---------- Proces ---------- */
+.process { padding: var(--section) 0; }
+.steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
+.steps li { counter-increment: step; padding: 0 28px 0 0; position: relative; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 1.5px solid var(--steel); font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 18px; margin-bottom: 22px; background: var(--sand); position: relative; z-index: 1; }
+.steps li::after { content: ""; position: absolute; top: 24px; left: 48px; right: 0; height: 1.5px; background: rgba(38,38,38,.25); }
+.steps li:last-child::after { display: none; }
+.steps h3 { font-family: var(--text); font-weight: 600; font-size: 20px; margin: 0 0 6px; }
+.steps p { margin: 0; font-size: 16px; color: #6f675f; max-width: 16em; }
+
+/* ---------- Galeria ---------- */
+.gallery { padding: var(--section) 0; }
+.gallery-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 720px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0 calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter)); scroll-padding-inline: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter)); scrollbar-width: thin; }
+.gallery-track figure { margin: 0; scroll-snap-align: start; }
+.gallery-track img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 3px; }
+.gallery-track figcaption { font-size: 14px; color: #6f675f; margin-top: 10px; }
+.gallery-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+
+/* ---------- FAQ ---------- */
+.faq { padding: var(--section) 0; }
+.faq-grid { display: grid; grid-template-columns: 4fr 7fr; gap: 72px; }
+.faq details { border-bottom: 1px solid rgba(242,234,227,.14); }
+.faq details:first-child { border-top: 1px solid rgba(242,234,227,.14); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-size: 19px; font-weight: 600; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; border-right: 1.5px solid var(--copper); border-bottom: 1.5px solid var(--copper);
+  transform: translateY(-70%) rotate(45deg); transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
+.faq details p { margin: 0 0 24px; color: var(--stone); max-width: 38em; font-size: 17px; }
+
+/* ---------- Formularz ---------- */
+.inquiry { padding: var(--section) 0; scroll-margin-top: 60px; }
+.inquiry-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 72px; align-items: start; }
+.form-card { background: #fff8f2; color: var(--steel); border-radius: 8px; padding: clamp(28px, 4vw, 48px); box-shadow: 0 30px 80px -40px rgba(38,38,38,.45); }
+.progress { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 28px; }
+.progress span { height: 4px; border-radius: 2px; background: var(--sand-2); transition: background .3s; }
+.progress span.on { background: var(--steel); }
+.step-label { display: block; font-size: 14px; color: #6f675f; margin: 0 0 6px; }
+.form-card h3 { font-family: var(--text); font-size: 24px; font-weight: 600; margin: 0 0 24px; line-height: 1.25; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fstep { display: none; }
+.fstep.is-current { display: block; animation: rise .35s ease forwards; }
+.choices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.choices.cols-4 { grid-template-columns: repeat(4, 1fr); }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span { display: flex; align-items: center; min-height: 52px; padding: 12px 16px; border-radius: 4px; cursor: pointer; font-size: 16px; line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(38,38,38,.22); transition: box-shadow .15s, background .15s; }
+.choice span:hover { box-shadow: inset 0 0 0 1px var(--steel); }
+.choice input:checked + span { background: var(--steel); color: var(--sand); box-shadow: none; }
+.choice input:focus-visible + span { outline: 2px solid var(--copper-deep); outline-offset: 2px; }
+.field { display: grid; gap: 6px; margin-top: 18px; }
+.field label, .field .label { font-size: 15px; font-weight: 600; }
+.field .opt { font-weight: 400; color: #6f675f; }
+.field input[type=text], .field input[type=email], .field input[type=tel], .field input[type=date], .field select, .field textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 4px; border: 1px solid rgba(38,38,38,.28); background: #fff; font-size: 16px; }
+.field textarea { min-height: 96px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--copper-deep); outline-offset: 0; border-color: transparent; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin-top: 14px; }
+.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--steel); flex: none; }
+.consent { font-size: 13px; color: #6f675f; }
+.error { color: var(--red); font-size: 14px; margin: 14px 0 0; min-height: 1px; }
+.form-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
+.form-nav .back { all: unset; cursor: pointer; font-size: 15px; color: #6f675f; }
+.form-nav .back:hover { color: var(--steel); }
+.form-nav .back:focus-visible { outline: 2px solid var(--copper-deep); outline-offset: 4px; }
+.form-nav .btn { margin-left: auto; }
+.sent { display: none; }
+.sent.is-current { display: block; }
+.sent h3 { font-size: 28px; }
+.sent ol { padding-left: 20px; margin: 0; }
+.sent li { margin-bottom: 8px; }
+
+.contact > * + * { margin-top: 28px; }
+.person { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: center; }
+.person .avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; text-align: center; color: var(--stone);
+  border: 1.5px dashed rgba(194,142,124,.6); background: var(--steel-2); }
+.person strong { display: block; font-size: 18px; }
+.person span { font-size: 15px; color: var(--stone); }
+.contact-lines { font-size: 17px; line-height: 1.9; }
+.contact-lines a { text-decoration: none; }
+.contact-lines a:hover { color: var(--copper); }
+.contact address { font-style: normal; color: var(--stone); font-size: 16px; }
+
+/* ---------- Stopka ---------- */
+.footer { border-top: 1px solid rgba(242,234,227,.1); padding: 36px 0 120px; font-size: 14px; color: var(--stone); }
+.footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
+.footer a { text-decoration: none; }
+.footer a:hover { color: var(--sand); }
+
+/* ---------- Pasek mobilny ---------- */
+.mbar { display: none; }
+
+/* ---------- Responsywność ---------- */
+@media (max-width: 1100px) {
+  .nav { display: none; }
+  .hero-inner { grid-template-columns: 1fr 360px; gap: 40px; }
+  .levels-grid { grid-template-columns: 260px 1fr; gap: 48px; }
+  .level-body { grid-template-columns: 1fr; gap: 28px; }
+  .occasion { grid-template-columns: 1fr 1fr; gap: 12px 32px; }
+  .occasion p { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 860px) {
+  .trust-inner { grid-template-columns: 1fr auto; gap: 8px 16px; padding-top: 20px; padding-bottom: 28px; }
+  .marquee { grid-column: 1 / -1; grid-row: 2; margin: 0 calc(var(--gutter) * -1); -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+  .marquee-track { animation-duration: 40s; }
+  .logos li { margin-right: 44px; font-size: 18px; }
+  .logos svg, .logos img { height: 24px; }
+  body { font-size: 17px; }
+  .header .wrap { height: 64px; gap: 16px; }
+  .header-tel { display: none; }
+  .logo { font-size: 22px; }
+  .header .btn { white-space: nowrap; }
+  .header .btn { margin-left: auto; }
+  .hero { min-height: 0; display: block; }
+  .hero-media { position: relative; height: 58svh; min-height: 360px; }
+  .hero-media::after { background: linear-gradient(0deg, rgba(38,38,38,1) 0%, rgba(38,38,38,.2) 55%, rgba(38,38,38,.45) 100%); }
+  .hero-inner { grid-template-columns: 1fr; padding-top: 0; margin-top: -150px; position: relative; padding-bottom: 56px; }
+  .kitchen-head { grid-template-columns: 1fr; gap: 32px; }
+  .menus { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84vw, 360px); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); scroll-padding-inline: var(--gutter); }
+  .menu-card { scroll-snap-align: start; }
+  .dish-mosaic { grid-template-columns: 1fr 1fr; }
+  .dish-mosaic .dish-lg { grid-column: 1 / -1; grid-row: auto; }
+  .dish-mosaic .dish-lg img { aspect-ratio: 4 / 3; }
+  .intro-grid, .occasions-head, .why-grid, .faq-grid, .inquiry-grid { grid-template-columns: 1fr; gap: 40px; }
+  .levels-grid { grid-template-columns: 1fr; }
+  .levels-aside { position: static; }
+  .level-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; position: sticky; top: 64px; z-index: 5;
+    margin: 0 calc(var(--gutter) * -1) 28px; padding: 10px var(--gutter); background: rgba(38,38,38,.97); }
+  .level-pills a { text-decoration: none; text-align: center; font-size: 13px; line-height: 1.2; padding: 8px 4px; border-radius: 3px; background: var(--steel-2); color: var(--stone); }
+  .level-pills b { display: block; font-family: var(--display); font-stretch: 125%; font-size: 20px; line-height: 1.1; color: var(--sand); }
+  .level-pills a.is-active { background: var(--sand); color: var(--steel); }
+  .level-pills a.is-active b { color: var(--red); }
+  .level { scroll-margin-top: 150px; }
+  .compare { display: none; }
+  .swipe-hint { display: block; margin: 0; font-size: 14px; color: var(--stone); width: 100%; }
+  .menus-head { margin-top: 72px; }
+  .building { display: none; }
+  .building-addr { display: none; }
+  .level { padding-bottom: 88px; }
+  .level-media { grid-template-columns: 1fr; }
+  .level-media > :nth-child(2) { display: none; }
+  .level-num { font-size: 64px; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  .steps li::after { display: none; }
+  .why-media img { aspect-ratio: 16 / 11; }
+  .mbar { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(38,38,38,.97); box-shadow: 0 -1px 0 rgba(242,234,227,.1); transform: translateY(110%); transition: transform .3s; }
+  .mbar.is-on { transform: none; }
+  .mbar .btn { min-height: 48px; padding: 0 12px; font-size: 16px; }
+  .ph-badge { bottom: 84px; }
+}
+@media (max-width: 560px) {
+  .steps li { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; padding: 0; }
+  .steps li::before { grid-row: span 2; margin-bottom: 0; }
+  .steps h3, .steps p { grid-column: 2; }
+  .steps h3 { margin-top: 10px; }
+  .steps { gap: 28px; }
+  .gallery-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .dish-mosaic figure:nth-child(n+4) { display: none; }
+  .choices.cols-4 { grid-template-columns: 1fr 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .specs { columns: 1; }
+  .serve { grid-template-columns: 1fr; }
+  .intro-facts dt { font-size: 28px; }
+  .occasion { grid-template-columns: 1fr; }
+  .occasion p { grid-row: auto; }
+  .steps { grid-template-columns: 1fr; }
+  .quick { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-copy, .quick { opacity: 1; transform: none; }
+  .hero-media img { transform: none; }
+  html { scroll-behavior: auto; }
+  .marquee { overflow-x: auto; }
+  .logos[aria-hidden], .trust-toggle { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Nines – początek strony">NINE<b>9</b>S</a>
+    <nav class="nav" aria-label="Sekcje strony">
+      <a href="#poziomy">Przestrzenie</a>
+      <a href="#okazje">Okazje</a>
+      <a href="#kuchnia">Kuchnia i&nbsp;bar</a>
+      <a href="#jak">Jak działamy</a>
+      <a href="#faq">Pytania</a>
+    </nav>
+    <a class="header-tel ph" href="tel:+48000000000" title="Do uzupełnienia: numer do działu eventów">+48 000 000 000</a>
+    <a class="btn btn-primary header-cta" href="#zapytanie">Otrzymaj ofertę</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <img src="assets/frames/event-zone-front.jpg" alt="Sala konferencyjna na drugim piętrze Nines: rzędy skórzanych krzeseł przed ekranem projekcyjnym">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1 class="h1" id="hero-title">Event firmowy w&nbsp;dawnej warzelni</h1>
+      <p class="lead">Sala konferencyjna z&nbsp;projektorem i&nbsp;dwie sale restauracyjne pod&nbsp;jednym adresem. Własna kuchnia, bar i&nbsp;technika na&nbsp;miejscu – do&nbsp;160&nbsp;gości na&nbsp;jednym poziomie.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#zapytanie">Otrzymaj ofertę</a>
+        <a class="btn btn-ghost" href="#poziomy">Zobacz przestrzenie</a>
+      </div>
+    </div>
+    <aside class="quick" aria-labelledby="quick-title">
+      <h2 id="quick-title">Jakie wydarzenie planujesz?</h2>
+      <p>Wybierz, a&nbsp;dopasujemy salę i&nbsp;ofertę.</p>
+      <div class="quick-grid">
+        <button type="button" data-type="Konferencja lub szkolenie">Konferencja lub&nbsp;szkolenie</button>
+        <button type="button" data-type="Kolacja firmowa">Kolacja firmowa</button>
+        <button type="button" data-type="Spotkanie z klientami">Spotkanie z&nbsp;klientami</button>
+        <button type="button" data-type="Wigilia firmowa">Wigilia firmowa</button>
+        <button type="button" data-type="Premiera produktu">Premiera produktu</button>
+        <button type="button" data-type="Inne wydarzenie">Coś innego</button>
+      </div>
+      <p class="quick-note muted">Odpowiadamy z&nbsp;ofertą w&nbsp;ciągu <span class="ph" title="Do potwierdzenia z klientem">24&nbsp;godzin</span>.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ZAUFALI NAM: placeholdery branż; podmienić na logotypy klientów (jednokolorowe SVG, za zgodą firm): <li><img src="assets/logos/firma.svg" alt="Nazwa firmy"></li> -->
+<section class="trust sand-section" aria-labelledby="trust-title">
+  <div class="wrap trust-inner">
+    <h2 id="trust-title"><span class="ph" title="Przykładowe znaki – do podmiany na logotypy klientów Nines">Zaufali nam</span></h2>
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="logos">
+          <li><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M14 2 26 10H2zM4 13h4v10H4zM12 13h4v10h-4zM20 13h4v10h-4zM2 25h24v2H2z"/></svg>Bank</li>
+          <li class="wide"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M2 2h24v24H2zM5 5v18h18V5zM9 9h3v10H9zM16 9h3v10h-3z" fill-rule="evenodd"/></svg>Kancelaria</li>
+          <li class="bold"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="20" cy="20" r="6"/><path d="M14 2h12v12a12 12 0 0 1-12-12zM2 14a12 12 0 0 1 12 12H2z"/></svg>Technologie</li>
+          <li><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M10 2h8v8h8v8h-8v8h-8v-8H2v-8h8z"/></svg>Farmacja</li>
+          <li class="wide"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M2 26 14 2l12 24h-6L14 13 8 26z"/></svg>Consulting</li>
+          <li class="bold"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M2 12h7v14H2zM11 2h7v24h-7zM20 8h6v18h-6z"/></svg>Nieruchomości</li>
+          <li class="wide"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="3"/><path d="m11 8 9 6-9 6z"/></svg>Media</li>
+          <li><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M16 1 4 16h8l-2 11 13-16h-8z"/></svg>Energia</li>
+        </ul>
+      </div>
+    </div>
+    <button class="trust-toggle" type="button" aria-label="Zatrzymaj przewijanie logotypów">
+      <svg class="i-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 1h3v12H2zM9 1h3v12H9z"/></svg>
+      <svg class="i-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="m3 1 10 6-10 6z"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro sand-section" aria-labelledby="intro-title">
+  <div class="wrap intro-grid">
+    <div>
+      <h2 class="h2" id="intro-title">Trzy poziomy, jeden partner od&nbsp;sali po&nbsp;deser</h2>
+      <p class="lead" style="margin-top:28px">Nie musisz zbierać ofert od&nbsp;sali, cateringu i&nbsp;firmy od&nbsp;nagłośnienia. W&nbsp;Nines wszystko jest na&nbsp;miejscu, a&nbsp;całością zajmuje się jeden koordynator.</p>
+    </div>
+    <dl class="intro-facts">
+      <div><dt>695&nbsp;m²</dt><dd>na&nbsp;trzech poziomach</dd></div>
+      <div><dt>160</dt><dd>gości na&nbsp;jednym poziomie w&nbsp;układzie koktajlowym</dd></div>
+      <div><dt>230″</dt><dd>transparentny ekran LED na&nbsp;parterze</dd></div>
+      <div><dt>1</dt><dd>koordynator od&nbsp;zapytania do&nbsp;końca wydarzenia</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- POZIOMY -->
+<section class="levels" id="poziomy" aria-labelledby="levels-title">
+  <div class="wrap levels-grid">
+    <div class="levels-aside">
+      <h2 class="h2" id="levels-title">Wybierz poziom</h2>
+      <p class="lead">Każdy poziom można zarezerwować osobno. Przewiń, żeby zobaczyć wszystkie trzy.</p>
+      <nav class="building" aria-label="Poziomy budynku">
+        <a class="floor" href="#poziom-2" data-floor="2"><span class="floor-num">2</span><span class="floor-name">Strefa eventowa<small>do&nbsp;160&nbsp;gości</small></span></a>
+        <a class="floor" href="#poziom-1" data-floor="1"><span class="floor-num">1</span><span class="floor-name">Restauracja<small>do&nbsp;70&nbsp;gości</small></span></a>
+        <a class="floor" href="#poziom-0" data-floor="0"><span class="floor-num">0</span><span class="floor-name">Restauracja<small>do&nbsp;160&nbsp;gości</small></span></a>
+        <div class="building-base" aria-hidden="true"></div>
+      </nav>
+      <p class="building-addr">Haberbuscha i&nbsp;Schielego 6, Warszawa</p>
+    </div>
+
+    <div class="levels-list">
+      <nav class="level-pills" aria-label="Przejdź do poziomu">
+        <a href="#poziom-2" data-floor="2"><b>2</b>Strefa eventowa</a>
+        <a href="#poziom-1" data-floor="1"><b>1</b>Restauracja</a>
+        <a href="#poziom-0" data-floor="0"><b>0</b>Restauracja</a>
+      </nav>
+      <!-- Poziom 2 -->
+      <article class="level" id="poziom-2" data-floor="2" aria-labelledby="l2-title">
+        <div class="level-media">
+          <img src="assets/frames/event-zone-front.jpg" alt="Strefa eventowa: ekran projekcyjny i krzesła ustawione w układzie teatralnym" loading="lazy">
+          <img src="assets/frames/event-zone-side.jpg" alt="Strefa eventowa widziana z boku, w tle bar" loading="lazy">
+        </div>
+        <div class="level-head">
+          <span class="level-num" aria-hidden="true">2</span>
+          <div>
+            <h3 class="h3" id="l2-title">Strefa eventowa</h3>
+            <p>Konferencje, szkolenia, prezentacje i&nbsp;premiery</p>
+          </div>
+        </div>
+        <div class="level-body">
+          <div class="capacity">
+            <div><strong>160</strong><span>gości na&nbsp;stojąco</span></div>
+            <div><strong>140</strong><span>gości przy stołach</span></div>
+            <div class="area"><span>Powierzchnia, wysokość</span><strong>220&nbsp;m² · 3&nbsp;m</strong></div>
+          </div>
+          <ul class="specs">
+            <li>Ekran o&nbsp;przekątnej 160″ i&nbsp;projektor</li>
+            <li>Nagłośnienie wysokiej klasy</li>
+            <li>Mikrofony bezprzewodowe</li>
+            <li>Własny bar</li>
+            <li>Profesjonalna kuchnia</li>
+            <li>Szerokopasmowe Wi-Fi</li>
+          </ul>
+        </div>
+        <div class="level-cta">
+          <button class="btn btn-primary" type="button" data-level="Poziom 2 – Strefa eventowa">Zapytaj o&nbsp;poziom 2</button>
+          <p>Najczęściej wybierany na&nbsp;konferencje</p>
+        </div>
+      </article>
+
+      <!-- Poziom 1 -->
+      <article class="level" id="poziom-1" data-floor="1" aria-labelledby="l1-title">
+        <div class="level-media">
+          <img src="assets/frames/restaurant-brick.jpg" alt="Restauracja na pierwszym piętrze: ceglana ściana i łukowe okna" loading="lazy" style="object-position:50% 60%">
+          <img src="assets/frames/restaurant-beams.jpg" alt="Drewniany strop i stoły w restauracji na pierwszym piętrze" loading="lazy">
+        </div>
+        <div class="level-head">
+          <span class="level-num" aria-hidden="true">1</span>
+          <div>
+            <h3 class="h3" id="l1-title">Restauracja</h3>
+            <p>Kolacje firmowe, spotkania z&nbsp;klientami, kameralne wydarzenia</p>
+          </div>
+        </div>
+        <div class="level-body">
+          <div class="capacity">
+            <div><strong>70</strong><span>gości na&nbsp;stojąco</span></div>
+            <div><strong>50</strong><span>gości przy stołach</span></div>
+            <div class="area"><span>Powierzchnia, wysokość</span><strong>215&nbsp;m² · 3&nbsp;m</strong></div>
+          </div>
+          <ul class="specs">
+            <li>Telewizory HD</li>
+            <li>Nagłośnienie wysokiej klasy</li>
+            <li>Mikrofony bezprzewodowe</li>
+            <li>Własny bar</li>
+            <li>Profesjonalna kuchnia</li>
+            <li>Szerokopasmowe Wi-Fi</li>
+          </ul>
+        </div>
+        <div class="level-cta">
+          <button class="btn btn-primary" type="button" data-level="Poziom 1 – Restauracja">Zapytaj o&nbsp;poziom 1</button>
+          <p>Cegła, łukowe okna i&nbsp;drewniany strop</p>
+        </div>
+      </article>
+
+      <!-- Poziom 0 -->
+      <article class="level" id="poziom-0" data-floor="0" aria-labelledby="l0-title">
+        <div class="level-media single">
+          <div class="placeholder">Tu&nbsp;zdjęcie poziomu 0.<br>Obecna strona nie ma&nbsp;materiału z&nbsp;parteru – do&nbsp;dostarczenia przez klienta.</div>
+        </div>
+        <div class="level-head">
+          <span class="level-num" aria-hidden="true">0</span>
+          <div>
+            <h3 class="h3" id="l0-title">Restauracja</h3>
+            <p>Bankiety, wigilie firmowe, networking</p>
+          </div>
+        </div>
+        <div class="level-body">
+          <div class="capacity">
+            <div><strong>160</strong><span>gości na&nbsp;stojąco</span></div>
+            <div><strong>100</strong><span>gości przy stołach</span></div>
+            <div class="area"><span>Powierzchnia, wysokość</span><strong>260&nbsp;m² · 3&nbsp;m</strong></div>
+          </div>
+          <ul class="specs">
+            <li>Transparentny ekran LED 230″</li>
+            <li>Telewizory HD</li>
+            <li>Nagłośnienie wysokiej klasy</li>
+            <li>Mikrofony bezprzewodowe</li>
+            <li>Własny bar</li>
+            <li>Szerokopasmowe Wi-Fi</li>
+          </ul>
+        </div>
+        <div class="level-cta">
+          <button class="btn btn-primary" type="button" data-level="Poziom 0 – Restauracja">Zapytaj o&nbsp;poziom 0</button>
+          <p>Największa sala w&nbsp;budynku</p>
+        </div>
+      </article>
+
+      <div class="compare">
+        <h3>Porównanie poziomów</h3>
+        <div class="compare-scroll">
+          <table>
+            <thead><tr><td></td><th scope="col">Poziom 2</th><th scope="col">Poziom 1</th><th scope="col">Poziom 0</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Na&nbsp;stojąco</th><td>160&nbsp;osób</td><td>70&nbsp;osób</td><td>160&nbsp;osób</td></tr>
+              <tr><th scope="row">Przy stołach</th><td>140&nbsp;osób</td><td>50&nbsp;osób</td><td>100&nbsp;osób</td></tr>
+              <tr><th scope="row">Powierzchnia</th><td>220&nbsp;m²</td><td>215&nbsp;m²</td><td>260&nbsp;m²</td></tr>
+              <tr><th scope="row">Obraz</th><td>Ekran 160″ z&nbsp;projektorem</td><td>Telewizory HD</td><td>Ekran LED 230″, telewizory HD</td></tr>
+              <tr><th scope="row">Najlepszy na</th><td>Konferencje, szkolenia</td><td>Kolacje, spotkania</td><td>Bankiety, wigilie</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OKAZJE -->
+<section class="occasions sand-section" id="okazje" aria-labelledby="occ-title">
+  <div class="wrap">
+    <div class="occasions-head">
+      <h2 class="h2" id="occ-title">Na&nbsp;jaką okazję</h2>
+      <p class="lead">Podpowiadamy, który poziom sprawdza się przy danym formacie. Ostateczny układ dobierzemy do&nbsp;liczby gości i&nbsp;programu.</p>
+    </div>
+    <ul class="occasion-list">
+      <li class="occasion">
+        <h3>Konferencja lub&nbsp;szkolenie</h3>
+        <p>Układ teatralny lub&nbsp;szkolny, ekran 160″ z&nbsp;projektorem, mikrofony i&nbsp;przerwa kawowa bez&nbsp;wychodzenia z&nbsp;budynku.</p>
+        <div class="fit"><strong>Poziom 2</strong>do&nbsp;140&nbsp;osób przy stołach</div>
+        <button type="button" data-type="Konferencja lub szkolenie">Zapytaj o&nbsp;termin</button>
+      </li>
+      <li class="occasion">
+        <h3>Kolacja firmowa</h3>
+        <p>Menu serwowane przy wspólnych stołach, w&nbsp;sali z&nbsp;cegłą i&nbsp;łukowymi oknami.</p>
+        <div class="fit"><strong>Poziom 1 lub&nbsp;0</strong>od&nbsp;50 do&nbsp;100&nbsp;osób</div>
+        <button type="button" data-type="Kolacja firmowa">Zapytaj o&nbsp;termin</button>
+      </li>
+      <li class="occasion">
+        <h3>Spotkanie z&nbsp;klientami</h3>
+        <p>Kameralne śniadanie, lunch lub&nbsp;kolacja, z&nbsp;prezentacją na&nbsp;ekranie, jeśli jej potrzebujesz.</p>
+        <div class="fit"><strong>Poziom 1</strong>do&nbsp;50&nbsp;osób przy stołach</div>
+        <button type="button" data-type="Spotkanie z klientami">Zapytaj o&nbsp;termin</button>
+      </li>
+      <li class="occasion">
+        <h3>Wigilia firmowa</h3>
+        <p>Świąteczna kolacja dla&nbsp;całego zespołu albo bankiet na&nbsp;stojąco z&nbsp;barem.</p>
+        <div class="fit"><strong>Poziom 0</strong>do&nbsp;160&nbsp;osób na&nbsp;stojąco</div>
+        <button type="button" data-type="Wigilia firmowa">Zapytaj o&nbsp;termin</button>
+      </li>
+      <li class="occasion">
+        <h3>Premiera produktu</h3>
+        <p>Prezentacja na&nbsp;transparentnym ekranie LED 230″, potem koktajl dla&nbsp;gości.</p>
+        <div class="fit"><strong>Poziom 0 lub&nbsp;2</strong>do&nbsp;160&nbsp;osób na&nbsp;stojąco</div>
+        <button type="button" data-type="Premiera produktu">Zapytaj o&nbsp;termin</button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- KUCHNIA I BAR -->
+<section class="kitchen" id="kuchnia" aria-labelledby="kitchen-title">
+  <div class="wrap">
+    <div class="kitchen-head">
+      <div>
+        <h2 class="h2" id="kitchen-title">Kuchnia i&nbsp;bar na&nbsp;miejscu</h2>
+        <p class="lead" style="margin-top:24px">Gotujemy w&nbsp;budynku, z&nbsp;tej samej kuchni, która obsługuje restaurację. Menu eventowe składamy z&nbsp;naszej karty i&nbsp;dopasowujemy do&nbsp;formatu, liczby gości i&nbsp;budżetu.</p>
+      </div>
+      <ul class="kitchen-facts">
+        <li><strong>Własna kuchnia</strong> na&nbsp;poziomie eventowym i&nbsp;w&nbsp;restauracji</li>
+        <li><strong>Steki Black Angus</strong> sezonowane na&nbsp;sucho i&nbsp;na&nbsp;mokro</li>
+        <li><strong>Menu dla&nbsp;każdej diety</strong>: wegetariańskie, wegańskie, bezglutenowe</li>
+      </ul>
+    </div>
+
+    <div class="dish-mosaic">
+      <figure class="dish-lg"><img src="https://nines.com.pl/wp-content/uploads/tatar-z-lososia.avif" alt="Tatar z łososia z salsą owocową" loading="lazy"><figcaption>Tatar z&nbsp;łososia z&nbsp;salsą owocową</figcaption></figure>
+      <figure><img src="https://nines.com.pl/wp-content/uploads/carpatio-z-rosbeefu.avif" alt="Carpaccio z pieczonego rostbefu" loading="lazy"><figcaption>Carpaccio z&nbsp;pieczonego rostbefu</figcaption></figure>
+      <figure><img src="https://nines.com.pl/wp-content/uploads/osmiornica.avif" alt="Ośmiornica z gratin dyniowym" loading="lazy"><figcaption>Ośmiornica, gratin dyniowe</figcaption></figure>
+      <figure><img src="https://nines.com.pl/wp-content/uploads/krewetki-z-chorizo.avif" alt="Krewetki z chorizo" loading="lazy"><figcaption>Krewetki z&nbsp;chorizo</figcaption></figure>
+      <figure><img src="https://nines.com.pl/wp-content/uploads/sernik-pistacjowy.avif" alt="Sernik pistacjowy z marakują" loading="lazy"><figcaption>Sernik pistacjowy z&nbsp;marakują</figcaption></figure>
+    </div>
+
+    <div class="menus-head">
+      <h3 class="h3" style="text-transform:uppercase">Przykładowe menu eventowe</h3>
+      <p class="muted"><span class="ph" title="Propozycja złożona z obecnej karty – do potwierdzenia z szefem kuchni">Złożone z&nbsp;dań z&nbsp;naszej karty.</span> Każde dopasujemy do&nbsp;Twojego wydarzenia.</p>
+      <p class="swipe-hint">Przesuń w&nbsp;bok, żeby zobaczyć wszystkie 3&nbsp;menu.</p>
+    </div>
+    <div class="menus">
+      <article class="menu-card">
+        <img src="https://nines.com.pl/wp-content/uploads/losos-z-grilla.avif" alt="Łosoś z grilla z gratin dyniowym" loading="lazy">
+        <div class="menu-body">
+          <h4>Kolacja serwowana</h4>
+          <p class="menu-for">Kolacje firmowe i&nbsp;wigilie, <span class="ph" title="Do potwierdzenia">od&nbsp;20&nbsp;osób</span></p>
+          <dl class="courses">
+            <div><dt>Przystawka</dt><dd>Carpaccio z&nbsp;pieczonego rostbefu, karczochy, chips z&nbsp;topinamburu</dd></div>
+            <div><dt>Danie główne</dt><dd>Łosoś z&nbsp;grilla, gratin dyniowe, mus z&nbsp;groszku z&nbsp;limonką kaffir<span class="alt">lub&nbsp;grillowany kurczak z&nbsp;czarnym ryżem i&nbsp;sosem romesco</span></dd></div>
+            <div><dt>Deser</dt><dd>Sernik pistacjowy z&nbsp;marakują</dd></div>
+          </dl>
+          <p class="menu-price">od&nbsp;<span class="ph" title="Do uzupełnienia">— zł</span> za&nbsp;osobę</p>
+          <button class="btn btn-ghost" type="button" data-menu="Kolacja serwowana">Chcę ofertę z&nbsp;tym menu</button>
+        </div>
+      </article>
+      <article class="menu-card">
+        <img src="https://nines.com.pl/wp-content/uploads/deska-serow.avif" alt="Deska serów z winogronami i miodem truflowym" loading="lazy">
+        <div class="menu-body">
+          <h4>Bankiet na&nbsp;stojąco</h4>
+          <p class="menu-for">Premiery, networking, jubileusze, <span class="ph" title="Do potwierdzenia">od&nbsp;40&nbsp;osób</span></p>
+          <dl class="courses">
+            <div><dt>Stacje</dt><dd>Deska serów i&nbsp;deska wędlin z&nbsp;piklami, oliwkami i&nbsp;pieczywem</dd></div>
+            <div><dt>Przekąski</dt><dd>Tatar wołowy z&nbsp;carpaccio truflowym, krewetki z&nbsp;chorizo, Nine's pretzel z&nbsp;aioli</dd></div>
+            <div><dt>Na&nbsp;słodko</dt><dd>Mus mascarpone z&nbsp;białą czekoladą, brownie z&nbsp;wiśniami</dd></div>
+          </dl>
+          <p class="menu-price">od&nbsp;<span class="ph" title="Do uzupełnienia">— zł</span> za&nbsp;osobę</p>
+          <button class="btn btn-ghost" type="button" data-menu="Bankiet na stojąco">Chcę ofertę z&nbsp;tym menu</button>
+        </div>
+      </article>
+      <article class="menu-card">
+        <img src="https://nines.com.pl/wp-content/uploads/spaghetti-chitarra-z-rostbefem.avif" alt="Spaghetti chitarra z rostbefem" loading="lazy">
+        <div class="menu-body">
+          <h4>Dzień konferencyjny</h4>
+          <p class="menu-for">Konferencje i&nbsp;szkolenia, <span class="ph" title="Do potwierdzenia">od&nbsp;20&nbsp;osób</span></p>
+          <dl class="courses">
+            <div><dt>Przerwy kawowe</dt><dd>Espresso, cappuccino, herbaty, lemoniady autorskie: klasyczna, marakuja, truskawkowa</dd></div>
+            <div><dt>Lunch</dt><dd>Sałata Waldorf z&nbsp;tofu, kurczakiem lub&nbsp;łososiem, spaghetti chitarra z&nbsp;rostbefem</dd></div>
+            <div><dt>Deser</dt><dd>Brownie czekoladowe z&nbsp;wiśniami i&nbsp;sorbetem</dd></div>
+          </dl>
+          <p class="menu-price">od&nbsp;<span class="ph" title="Do uzupełnienia">— zł</span> za&nbsp;osobę</p>
+          <button class="btn btn-ghost" type="button" data-menu="Dzień konferencyjny">Chcę ofertę z&nbsp;tym menu</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES -->
+<section class="process sand-section" id="jak" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="h2" id="process-title">Jak to&nbsp;działa</h2>
+    <ol class="steps">
+      <li><h3>Wysyłasz zapytanie</h3><p>Trzy krótkie kroki, około dwóch minut.</p></li>
+      <li><h3>Dostajesz ofertę</h3><p>Z&nbsp;propozycją sali, menu i&nbsp;wyceną w&nbsp;ciągu <span class="ph" title="Do potwierdzenia z klientem">24&nbsp;godzin</span>.</p></li>
+      <li><h3>Oglądasz salę</h3><p>Umawiamy wizytę, a&nbsp;przy większych wydarzeniach degustację.</p></li>
+      <li><h3>Realizujemy event</h3><p>Koordynator jest z&nbsp;Tobą od&nbsp;przygotowań do&nbsp;ostatniego gościa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DLACZEGO -->
+<section class="why" aria-labelledby="why-title">
+  <div class="wrap why-grid">
+    <figure class="why-media">
+      <img src="assets/frames/restaurant-brick.jpg" alt="Restauracja Nines: ceglana ściana i łukowe okna" loading="lazy" style="object-position:30% 70%">
+      <figcaption>Poziom 1, restauracja w&nbsp;dawnej warzelni</figcaption>
+    </figure>
+    <div>
+      <h2 class="h2" id="why-title">Dlaczego firmy wybierają Nines</h2>
+      <ul class="why-list">
+        <li><div><h3>Wszystko u&nbsp;jednego partnera</h3><p>Sala, kuchnia, bar, technika i&nbsp;obsługa. Jedna umowa, jedna faktura, jeden koordynator.</p></div></li>
+        <li><div><h3>Miejsce, które goście zapamiętają</h3><p>Dawna warzelnia w&nbsp;Browarach Warszawskich: cegła, łukowe okna i&nbsp;wysokie stropy.</p></div></li>
+        <li><div><h3>Technika gotowa do&nbsp;prezentacji</h3><p>Ekrany 160″ i&nbsp;230″, nagłośnienie, mikrofony bezprzewodowe i&nbsp;szybkie Wi-Fi bez&nbsp;dodatkowych wynajmów.</p></div></li>
+        <li><div><h3>Łatwy dojazd</h3><p>Centrum Warszawy, <span class="ph" title="Do potwierdzenia: czas dojścia od metra">kilka minut pieszo od&nbsp;metra Rondo Daszyńskiego</span>.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery sand-section" aria-labelledby="gallery-title">
+  <div class="wrap gallery-head">
+    <h2 class="h3" id="gallery-title" style="text-transform:uppercase">Zobacz wnętrza</h2>
+    <p class="muted" style="margin:0;font-size:15px">Przewiń w&nbsp;bok</p>
+  </div>
+  <div class="gallery-track" tabindex="0" aria-label="Galeria zdjęć wnętrz">
+    <figure><img src="assets/frames/event-zone-side.jpg" alt="Strefa eventowa z barem w tle" loading="lazy"><figcaption>Poziom 2, strefa eventowa</figcaption></figure>
+    <figure><img src="assets/frames/restaurant-brick.jpg" alt="Łukowe okna i ceglana ściana restauracji" loading="lazy" style="object-position:50% 70%"><figcaption>Poziom 1, restauracja</figcaption></figure>
+    <figure><img src="assets/frames/event-zone-front.jpg" alt="Ekran projekcyjny w strefie eventowej" loading="lazy"><figcaption>Poziom 2, ekran 160″</figcaption></figure>
+    <figure><img src="assets/frames/restaurant-beams.jpg" alt="Drewniany strop w restauracji" loading="lazy" style="object-position:50% 40%"><figcaption>Poziom 1, restauracja</figcaption></figure>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 class="h2" id="faq-title">Pytania przed rezerwacją</h2>
+      <p class="lead muted" style="margin-top:20px;font-size:17px">Nie ma&nbsp;tu&nbsp;Twojego pytania? Zadzwoń lub&nbsp;napisz w&nbsp;formularzu.</p>
+    </div>
+    <div>
+      <details><summary>Czy&nbsp;mogę zarezerwować poziom na&nbsp;wyłączność?</summary><p><span class="ph" title="Do potwierdzenia z klientem">Tak, każdy z&nbsp;trzech poziomów rezerwujesz na&nbsp;wyłączność. Minimalne zamówienie zależy od&nbsp;dnia tygodnia i&nbsp;pory.</span></p></details>
+      <details><summary>Jaka jest minimalna liczba gości?</summary><p><span class="ph" title="Do uzupełnienia">Do&nbsp;uzupełnienia przez klienta.</span></p></details>
+      <details><summary>Czy&nbsp;sprzęt AV&nbsp;jest w&nbsp;cenie?</summary><p><span class="ph" title="Do potwierdzenia z klientem">Ekrany, nagłośnienie, mikrofony i&nbsp;Wi-Fi są&nbsp;dostępne w&nbsp;ramach wynajmu sali.</span></p></details>
+      <details><summary>Do&nbsp;której godziny może trwać wydarzenie?</summary><p><span class="ph" title="Do uzupełnienia">Do&nbsp;uzupełnienia przez klienta.</span></p></details>
+      <details><summary>Czy&nbsp;możemy przynieść własne dekoracje lub&nbsp;tort?</summary><p><span class="ph" title="Do uzupełnienia">Do&nbsp;uzupełnienia przez klienta.</span></p></details>
+      <details><summary>Czy&nbsp;uwzględniacie diety i&nbsp;alergie?</summary><p>Tak. Podaj potrzeby gości w&nbsp;zapytaniu, a&nbsp;przygotujemy menu wegetariańskie, wegańskie i&nbsp;bezglutenowe.</p></details>
+      <details><summary>Jak dojechać i&nbsp;gdzie zaparkować?</summary><p>Nines mieści się w&nbsp;Warzelni, Browary Warszawskie, ul. Haberbuscha i&nbsp;Schielego 6. <span class="ph" title="Do uzupełnienia: parking, dojazd">Informacje o&nbsp;parkingu do&nbsp;uzupełnienia.</span></p></details>
+      <details><summary>Czy&nbsp;można obejrzeć salę przed rezerwacją?</summary><p>Tak, umówimy wizytę w&nbsp;dogodnym terminie. Zaznacz to&nbsp;w&nbsp;wiadomości w&nbsp;formularzu.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARZ -->
+<section class="inquiry sand-section" id="zapytanie" aria-labelledby="inq-title">
+  <div class="wrap inquiry-grid">
+    <div class="form-card">
+      <h2 class="h2" id="inq-title" style="font-size:clamp(28px,3vw,40px);margin-bottom:28px">Zapytaj o&nbsp;termin</h2>
+      <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+
+      <form id="inquiry-form" novalidate>
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+        <input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid">
+
+        <fieldset class="fstep is-current" data-step="1">
+          <legend><span class="step-label">Krok 1 z&nbsp;3</span><h3>Jakie wydarzenie planujesz?</h3></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="typ" value="Konferencja lub szkolenie" required><span>Konferencja lub&nbsp;szkolenie</span></label>
+            <label class="choice"><input type="radio" name="typ" value="Kolacja firmowa"><span>Kolacja firmowa</span></label>
+            <label class="choice"><input type="radio" name="typ" value="Spotkanie z klientami"><span>Spotkanie z&nbsp;klientami</span></label>
+            <label class="choice"><input type="radio" name="typ" value="Wigilia firmowa"><span>Wigilia firmowa</span></label>
+            <label class="choice"><input type="radio" name="typ" value="Premiera produktu"><span>Premiera produktu</span></label>
+            <label class="choice"><input type="radio" name="typ" value="Inne wydarzenie"><span>Coś innego</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="2">
+          <legend><span class="step-label">Krok 2 z&nbsp;3</span><h3>Ilu gości i&nbsp;kiedy?</h3></legend>
+          <div class="label" style="font-size:15px;font-weight:600;margin-bottom:8px">Liczba gości</div>
+          <div class="choices cols-4">
+            <label class="choice"><input type="radio" name="goscie" value="do 30" required><span>do&nbsp;30</span></label>
+            <label class="choice"><input type="radio" name="goscie" value="30–70"><span>30–70</span></label>
+            <label class="choice"><input type="radio" name="goscie" value="70–140"><span>70–140</span></label>
+            <label class="choice"><input type="radio" name="goscie" value="ponad 140"><span>ponad 140</span></label>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-data">Data wydarzenia</label>
+              <input type="date" id="f-data" name="data">
+            </div>
+            <div class="field">
+              <label for="f-poziom">Preferowany poziom <span class="opt">(opcjonalnie)</span></label>
+              <select id="f-poziom" name="poziom">
+                <option value="">Doradźcie mi</option>
+                <option>Poziom 2 – Strefa eventowa</option>
+                <option>Poziom 1 – Restauracja</option>
+                <option>Poziom 0 – Restauracja</option>
+              </select>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" name="termin_elastyczny" id="f-elastyczny"> Termin jest elastyczny</label>
+          <div class="field">
+            <label for="f-menu">Styl menu <span class="opt">(opcjonalnie)</span></label>
+            <select id="f-menu" name="menu">
+              <option value="">Doradźcie mi</option>
+              <option>Kolacja serwowana</option>
+              <option>Bankiet na stojąco</option>
+              <option>Dzień konferencyjny</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budzet">Budżet na&nbsp;osobę <span class="opt">(opcjonalnie)</span></label>
+            <select id="f-budzet" name="budzet">
+              <option value="">Jeszcze nie wiem</option>
+              <option>do 150 zł</option>
+              <option>150–250 zł</option>
+              <option>250–400 zł</option>
+              <option>powyżej 400 zł</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset class="fstep" data-step="3">
+          <legend><span class="step-label">Krok 3 z&nbsp;3</span><h3>Gdzie wysłać ofertę?</h3></legend>
+          <div class="field-row">
+            <div class="field"><label for="f-imie">Imię i&nbsp;nazwisko</label><input type="text" id="f-imie" name="imie" autocomplete="name" required></div>
+            <div class="field"><label for="f-firma">Firma</label><input type="text" id="f-firma" name="firma" autocomplete="organization" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="f-email">E-mail służbowy</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+            <div class="field"><label for="f-tel">Telefon</label><input type="tel" id="f-tel" name="telefon" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="f-msg">Coś jeszcze? <span class="opt">(opcjonalnie)</span></label><textarea id="f-msg" name="wiadomosc" placeholder="Program, godziny, potrzeby techniczne, chęć obejrzenia sali…"></textarea></div>
+          <label class="check consent"><input type="checkbox" name="zgoda" required> <span>Wyrażam zgodę na&nbsp;kontakt w&nbsp;sprawie oferty. Szczegóły w&nbsp;<a href="#" class="ph" title="Do podlinkowania">polityce prywatności</a>.</span></label>
+        </fieldset>
+
+        <p class="error" role="alert" id="form-error"></p>
+
+        <div class="form-nav">
+          <button type="button" class="back" id="f-back" hidden>Wróć</button>
+          <button type="button" class="btn btn-primary" id="f-next">Dalej</button>
+          <button type="submit" class="btn btn-primary" id="f-submit" hidden>Wyślij zapytanie</button>
+        </div>
+      </form>
+
+      <div class="sent" id="form-sent" tabindex="-1">
+        <h3 class="h3">Zapytanie wysłane</h3>
+        <p>Dziękujemy. Oto, co&nbsp;będzie dalej:</p>
+        <ol>
+          <li>Sprawdzimy dostępność terminu i&nbsp;sal.</li>
+          <li>W&nbsp;ciągu <span class="ph" title="Do potwierdzenia">24&nbsp;godzin</span> wyślemy ofertę na&nbsp;podany e-mail.</li>
+          <li>Jeśli zechcesz, umówimy wizytę w&nbsp;Nines.</li>
+        </ol>
+      </div>
+    </div>
+
+    <aside class="contact" aria-label="Kontakt z działem eventów">
+      <div class="person">
+        <div class="avatar">zdjęcie</div>
+        <div><strong class="ph" title="Do uzupełnienia: imię i nazwisko opiekuna">Imię Nazwisko</strong><span>Koordynator eventów</span></div>
+      </div>
+      <p class="muted" style="margin-top:20px;font-size:16px">Wolisz porozmawiać? Zadzwoń albo napisz bezpośrednio.</p>
+      <div class="contact-lines">
+        <a class="ph" href="tel:+48000000000" title="Do uzupełnienia">+48 000 000 000</a><br>
+        <a class="ph" href="mailto:eventy@nines.com.pl" title="Do potwierdzenia adresu">eventy@nines.com.pl</a>
+      </div>
+      <address>Nines, Warzelnia<br>Browary Warszawskie<br>ul. Haberbuscha i&nbsp;Schielego 6<br>00-844 Warszawa</address>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© Nines, Browary Warszawskie</span>
+    <span><a href="https://nines.com.pl/">nines.com.pl</a> &nbsp;&nbsp; <a href="#" class="ph" title="Do podlinkowania">Polityka prywatności</a></span>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost ph" href="tel:+48000000000">Zadzwoń</a>
+  <a class="btn btn-primary" href="#zapytanie">Otrzymaj ofertę</a>
+</div>
+
+<div class="ph-badge" id="ph-badge">Mockup: <span>przerywane podkreślenie</span> = treść do&nbsp;uzupełnienia lub&nbsp;potwierdzenia.<button type="button" aria-label="Zamknij">×</button></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Header i pasek mobilny
+  const header = $('.header'), mbar = $('#mbar'), hero = $('.hero');
+  const onScroll = () => {
+    header.classList.toggle('is-solid', scrollY > 40);
+    const pastHero = hero.getBoundingClientRect().bottom < 0;
+    const inForm = $('#zapytanie').getBoundingClientRect().top < innerHeight * .6 && $('#zapytanie').getBoundingClientRect().bottom > 0;
+    mbar.classList.toggle('is-on', pastHero && !inForm);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Zaufali nam: druga kopia listy zamyka pętlę, przycisk zatrzymuje ruch
+  const trust = $('.trust'), logos = $('.logos'), logosCopy = logos.cloneNode(true);
+  logosCopy.setAttribute('aria-hidden', 'true');
+  logos.after(logosCopy);
+  $('.trust-toggle').addEventListener('click', e => {
+    const paused = trust.classList.toggle('is-paused');
+    e.currentTarget.setAttribute('aria-label', paused ? 'Wznów przewijanie logotypów' : 'Zatrzymaj przewijanie logotypów');
+  });
+
+  // Aktywne piętro
+  const floors = $$('.floor, .level-pills a');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) floors.forEach(f => f.classList.toggle('is-active', f.dataset.floor === e.target.dataset.floor));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  $$('.level').forEach(l => io.observe(l));
+
+  // Formularz wieloetapowy
+  const form = $('#inquiry-form'), steps = $$('.fstep', form), bars = $$('.progress span');
+  const next = $('#f-next'), back = $('#f-back'), submit = $('#f-submit'), err = $('#form-error');
+  let current = 0;
+  const show = i => {
+    current = i;
+    steps.forEach((s, n) => s.classList.toggle('is-current', n === i));
+    bars.forEach((b, n) => b.classList.toggle('on', n <= i));
+    back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
+    err.textContent = '';
+  };
+  const validate = i => {
+    const s = steps[i];
+    const radios = [...new Set($$('input[type=radio][required]', s).map(r => r.name))];
+    for (const name of radios) if (!form.querySelector(`input[name="${name}"]:checked`)) {
+      return i === 0 ? 'Wybierz rodzaj wydarzenia.' : 'Wybierz liczbę gości.';
+    }
+    if (i === 1 && !form.data.value && !$('#f-elastyczny').checked) return 'Podaj datę albo zaznacz, że\u00a0termin jest elastyczny.';
+    for (const f of $$('input[required]:not([type=radio])', s)) {
+      if (f.type === 'checkbox' && !f.checked) return 'Zaznacz zgodę na\u00a0kontakt, żebyśmy mogli wysłać ofertę.';
+      if (f.type !== 'checkbox' && !f.value.trim()) { f.focus(); return `Uzupełnij pole: ${f.labels[0].textContent.trim()}.`; }
+      if (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value)) { f.focus(); return 'Wpisz poprawny adres e-mail, np. jan@firma.pl.'; }
+    }
+    return '';
+  };
+  next.addEventListener('click', () => { const m = validate(current); if (m) { err.textContent = m; return; } show(current + 1); track('form_step_' + (current + 1)); });
+  back.addEventListener('click', () => show(current - 1));
+  // Wybór typu w kroku 1 od razu przechodzi dalej
+  $$('input[name=typ]', form).forEach(r => r.addEventListener('change', () => { track('form_start'); setTimeout(() => show(1), 180); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const m = validate(current); if (m) { err.textContent = m; return; }
+    track('generate_lead', Object.fromEntries(new FormData(form)));
+    form.hidden = true; $('.progress').hidden = true; $('#inq-title').hidden = true;
+    const sent = $('#form-sent'); sent.classList.add('is-current'); sent.focus();
+  });
+
+  // Wejścia do formularza z hero, okazji i poziomów
+  const goToForm = () => $('#zapytanie').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  $$('[data-type]').forEach(b => b.addEventListener('click', () => {
+    const r = form.querySelector(`input[name=typ][value="${b.dataset.type}"]`);
+    if (r) { r.checked = true; track('form_start'); show(1); }
+    goToForm();
+  }));
+  $$('[data-menu]').forEach(b => b.addEventListener('click', () => { $('#f-menu').value = b.dataset.menu; track('menu_select', { menu: b.dataset.menu }); goToForm(); }));
+  $$('[data-level]').forEach(b => b.addEventListener('click', () => { $('#f-poziom').value = b.dataset.level; goToForm(); }));
+
+  // UTM z adresu do ukrytych pól
+  const qs = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k => { if (qs.get(k)) form[k].value = qs.get(k); });
+
+  // Analityka (podpiąć GTM / Meta Pixel)
+  function track(event, data) { (window.dataLayer = window.dataLayer || []).push({ event, ...data }); }
+
+  // Plakietka mockupu
+  $('#ph-badge button').addEventListener('click', () => $('#ph-badge').remove());
+})();
+</script>
+</body>
+</html>
